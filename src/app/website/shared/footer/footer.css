@@ -1,0 +1,72 @@
+.footer {
+  background-color: var(--dark-color);
+
+  color: white;
+
+  padding: 50px 0 20px;
+}
+
+.footer h5 {
+  color: white;
+
+  margin-bottom: 20px;
+}
+
+.social-icons a {
+  display: inline-block;
+
+  width: 40px;
+
+  height: 40px;
+
+  background-color: rgba(255, 255, 255, 0.1);
+
+  border-radius: 50%;
+
+  text-align: center;
+
+  line-height: 40px;
+
+  color: white;
+
+  margin-right: 10px;
+
+  transition: all 0.3s;
+}
+
+.social-icons a:hover {
+  background-color: var(--secondary-color);
+
+  transform: translateY(-5px);
+}
+
+.newsletter-wrapper {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 5px;
+  border-radius: 12px; /* زوايا ناعمة للغلاف بالكامل */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.custom-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  outline: none;
+}
+
+.custom-btn {
+  background: var(--primary-color, #3b82f6);
+  color: white;
+  border: none;
+  padding: 8px 25px;
+  border-radius: 10px; /* الزر يكون بداخل الغلاف ومنحنٍ بالكامل */
+  transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+  filter: brightness(1.2);
+  transform: scale(1.02);
+}

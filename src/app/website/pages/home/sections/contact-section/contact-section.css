@@ -1,0 +1,12 @@
+.contact-info {
+  background-color: var(--light-color);
+  padding: 30px;
+  border-radius: 10px;
+  height: 100%;
+}
+
+.contact-icon {
+  font-size: 2rem;
+  color: var(--secondary-color);
+  margin-bottom: 15px;
+}

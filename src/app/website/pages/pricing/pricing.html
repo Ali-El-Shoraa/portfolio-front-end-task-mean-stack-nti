@@ -1,0 +1,145 @@
+<app-header-pages
+  [title]="'خطط الأسعار المناسبة لك'"
+  [description]="'اختر الخطة التي تناسب احتياجات عملك'"
+></app-header-pages>
+
+<!-- Pricing Plans -->
+<section class="py-5">
+  <div class="container">
+    <div class="row">
+      <!-- Basic Plan -->
+      <div class="col-md-4">
+        <div class="card pricing-card text-center h-100">
+          <div class="card-header py-4">
+            <h3 class="card-title">الخطة الأساسية</h3>
+            <p class="text-muted">مناسب للأفراد والمشاريع الصغيرة</p>
+          </div>
+          <div class="card-body py-5">
+            <div class="price">$499</div>
+            <p class="period">للمشروع الواحد</p>
+            <ul class="feature-list text-start mt-4">
+              <li><i class="fas fa-check"></i> تصميم موقع ويب متجاوب</li>
+              <li><i class="fas fa-check"></i> 5 صفحات ثابتة</li>
+              <li><i class="fas fa-check"></i> نظام إدارة محتوى أساسي</li>
+              <li><i class="fas fa-check"></i> استضافة مجانية لمدة سنة</li>
+              <li>
+                <i class="fas fa-times text-muted"></i>
+                <span class="text-muted">متجر إلكتروني</span>
+              </li>
+              <li>
+                <i class="fas fa-times text-muted"></i>
+                <span class="text-muted">تطبيق جوال</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card-footer py-3">
+            <a href="index.html#contact" class="btn btn-outline-primary w-100">اختر الخطة</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Professional Plan -->
+      <div class="col-md-4">
+        <div class="card pricing-card popular text-center h-100">
+          <div class="popular-badge">الأكثر طلباً</div>
+          <div class="card-header py-4 bg-primary text-white">
+            <h3 class="card-title">الخطة المتقدمة</h3>
+            <p>مناسب للشركات المتوسطة</p>
+          </div>
+          <div class="card-body py-5">
+            <div class="price">$1,299</div>
+            <p class="period">للمشروع الواحد</p>
+            <ul class="feature-list text-start mt-4">
+              <li><i class="fas fa-check"></i> تصميم موقع ويب احترافي</li>
+              <li><i class="fas fa-check"></i> 15 صفحة ديناميكية</li>
+              <li><i class="fas fa-check"></i> نظام إدارة محتوى متكامل</li>
+              <li><i class="fas fa-check"></i> استضافة مجانية لمدة سنتين</li>
+              <li><i class="fas fa-check"></i> متجر إلكتروني أساسي</li>
+              <li>
+                <i class="fas fa-times text-muted"></i>
+                <span class="text-muted">تطبيق جوال</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card-footer py-3">
+            <a href="index.html#contact" class="btn btn-primary w-100">اختر الخطة</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enterprise Plan -->
+      <div class="col-md-4">
+        <div class="card pricing-card text-center h-100">
+          <div class="card-header py-4">
+            <h3 class="card-title">الخطة الشاملة</h3>
+            <p class="text-muted">مناسب للشركات الكبيرة</p>
+          </div>
+          <div class="card-body py-5">
+            <div class="price">$2,999</div>
+            <p class="period">للمشروع الواحد</p>
+            <ul class="feature-list text-start mt-4">
+              <li><i class="fas fa-check"></i> تصميم وتطوير متكامل</li>
+              <li><i class="fas fa-check"></i> صفحات غير محدودة</li>
+              <li><i class="fas fa-check"></i> نظام إدارة محتوى مخصص</li>
+              <li><i class="fas fa-check"></i> استضافة مجانية مدى الحياة</li>
+              <li><i class="fas fa-check"></i> متجر إلكتروني متكامل</li>
+              <li><i class="fas fa-check"></i> تطبيق جوال</li>
+            </ul>
+          </div>
+          <div class="card-footer py-3">
+            <a href="index.html#contact" class="btn btn-outline-primary w-100">اختر الخطة</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section py-5">
+  <div class="container">
+    <h2 class="text-center mb-5">الأسئلة الشائعة</h2>
+    <div class="accordion" id="faqAccordion">
+      <!-- Question 1 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#faq1"
+          >
+            ما هي مدة تنفيذ المشروع؟
+          </button>
+        </h2>
+        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            تختلف مدة التنفيذ حسب حجم المشروع. المشاريع الصغيرة تحتاج 2-3 أسابيع، والمشاريع المتوسطة
+            4-6 أسابيع، والمشاريع الكبيرة 8-12 أسبوع.
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#faq2"
+          >
+            هل تقدمون خدمة الصيانة والدعم؟
+          </button>
+        </h2>
+        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            نعم، نقدم حزم صيانة سنوية تشمل التحديثات والدعم الفني وحماية الموقع.
+          </div>
+        </div>
+      </div>
+
+      <!-- Add more FAQ items here -->
+    </div>
+  </div>
+</section>

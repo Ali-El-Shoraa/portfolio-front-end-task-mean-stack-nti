@@ -1,0 +1,74 @@
+.pricing-header {
+  background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8));
+  color: white;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.pricing-card {
+  border: none;
+  border-radius: 15px;
+  transition: all 0.3s;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.pricing-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.pricing-card.popular {
+  border: 3px solid var(--secondary-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.popular-badge {
+  position: absolute;
+  top: 20px;
+  left: -30px;
+  background-color: var(--secondary-color);
+  color: white;
+  padding: 5px 30px;
+  transform: rotate(-45deg);
+  font-size: 0.8rem;
+}
+
+.price {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.period {
+  color: #666;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+}
+
+.feature-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.feature-list li:last-child {
+  border-bottom: none;
+}
+
+.feature-list li i {
+  color: var(--secondary-color);
+  margin-left: 10px;
+}
+
+.faq-section {
+  background-color: var(--light-color);
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: var(--secondary-color);
+  color: white;
+}

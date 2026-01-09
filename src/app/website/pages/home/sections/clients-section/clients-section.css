@@ -1,0 +1,51 @@
+.clients-section {
+  overflow: hidden;
+}
+
+.title-line {
+  width: 60px;
+  height: 4px;
+  background-color: #007bff; /* لون الهوية الخاص بك */
+  border-radius: 2px;
+}
+
+.client-logo-card {
+  padding: 25px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.client-logo-card img {
+  max-height: 70px;
+  width: auto;
+  /* جعل الصور رمادية في البداية */
+  filter: grayscale(100%);
+  opacity: 0.6;
+  transition: all 0.4s ease;
+}
+
+.client-logo-card:hover {
+  transform: translateY(-5px);
+  border-color: #007bff;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.client-logo-card:hover img {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+/* للموبايل */
+@media (max-width: 576px) {
+  .client-logo-card {
+    height: 100px;
+    padding: 15px;
+  }
+}

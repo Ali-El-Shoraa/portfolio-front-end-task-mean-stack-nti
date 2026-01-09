@@ -1,0 +1,43 @@
+<nav aria-label="Portfolio pagination">
+  <ul class="pagination justify-content-center">
+    <!-- Previous -->
+    <li class="page-item" [class.disabled]="pagination().page === 1">
+      <button
+        class="page-link"
+        (click)="previous()"
+        [attr.aria-label]="'السابق'"
+        [disabled]="pagination().page === 1"
+      >
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </li>
+
+    <!-- Page Numbers -->
+    @for (page of visiblePages(); track page) {
+    <li class="page-item" [class.active]="page === pagination().page">
+      <button class="page-link" (click)="goTo(page)" [attr.aria-label]="'صفحة ' + page">
+        {{ page }}
+      </button>
+    </li>
+    }
+
+    <!-- Next -->
+    <li class="page-item" [class.disabled]="!pagination().hasNext">
+      <button
+        class="page-link"
+        (click)="next()"
+        [attr.aria-label]="'التالي'"
+        [disabled]="!pagination().hasNext"
+      >
+        <i class="fas fa-chevron-left"></i>
+      </button>
+    </li>
+  </ul>
+
+  <!-- Summary -->
+  <!-- Summary - استخدم الـ method -->
+  <div class="text-center mt-3 text-muted small">
+    عرض {{ getDisplayedRange().start }} - {{ getDisplayedRange().end }} من
+    {{ pagination()?.total }} مشروع
+  </div>
+</nav>

@@ -1,0 +1,28 @@
+<section id="about" class="py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <app-header-sections-home-page [title]="about()?.title"></app-header-sections-home-page>
+
+        <p>{{ about()?.description }}</p>
+
+        <ul class="list-unstyled">
+          @for (item of about()?.features; track item._id || $index) {
+          <li>
+            <i class="fas fa-check text-success mx-2"></i>
+            <span>{{ item.title }}</span>
+          </li>
+          }
+        </ul>
+      </div>
+
+      <div class="col-lg-6">
+        <img
+          [src]="'http://localhost:3000' + about()?.image"
+          class="img-fluid rounded shadow"
+          [alt]="about()?.description"
+        />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+.section-title {
+  position: relative;
+  margin-bottom: 50px;
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.section-title:after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 4px;
+  background-color: var(--secondary-color);
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+}

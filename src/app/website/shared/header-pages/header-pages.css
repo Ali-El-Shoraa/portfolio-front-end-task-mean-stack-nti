@@ -1,0 +1,8 @@
+.blog-header {
+  /* background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)); */
+  background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)),
+    url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  color: white;
+  padding: 80px 0 !important;
+}

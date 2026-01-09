@@ -1,0 +1,58 @@
+<!-- home.html - الهيكل الكامل -->
+<main>
+  <!-- 1. LOADING SCREEN (الأولوية الأولى) -->
+  @if (homeService.isLoading()) {
+  <div class="loading-screen">
+    <div class="spinner"></div>
+    <p>جاري تحميل الصفحة...</p>
+  </div>
+  }
+
+  <!-- 2. ERROR SCREEN (الأولوية الثانية) -->
+  @if (homeService.hasError()) {
+  <div class="error-screen">
+    <h2>❌ خطأ في التحميل</h2>
+    <p>{{ homeService.hasError() }}</p>
+    <button (click)="homeService.refresh()" class="retry-btn">🔄 إعادة المحاولة</button>
+  </div>
+  }
+
+  <!-- 3. MAIN CONTENT (عند نجاح التحميل) -->
+  @if (!homeService.isLoading() && !homeService.hasError()) {
+
+  <!-- Hero Section مع البيانات -->
+  @if (homeService.hero()) {
+  <app-hero-section [hero]="homeService.hero()"> </app-hero-section>
+  }
+
+  <!-- About Section مع البيانات -->
+  @if (homeService.about()) {
+  <app-about-section [about]="homeService.about()"> </app-about-section>
+  }
+
+  <!-- Services Section مع البيانات -->
+  @if (homeService.services()) {
+  <app-services-section [services]="homeService.services()!"> </app-services-section>
+  }
+
+  <!-- Portfolio Section مع البيانات -->
+  @if (homeService.portfolio()) {
+  <app-portfolio-section [portfolio]="homeService.portfolio()"> </app-portfolio-section>
+  }
+
+  <!-- Sections بدون بيانات (Static) -->
+  @if (homeService.clients()) {
+  <app-clients-section [clients]="homeService.clients()"></app-clients-section>
+  }
+
+  <app-contact-section></app-contact-section>
+  }
+</main>
+
+<!-- <app-hero-section></app-hero-section>
+<app-about-section></app-about-section>
+<app-services-section></app-services-section>
+<app-portfolio-section></app-portfolio-section>
+<app-clients-section></app-clients-section>
+<app-contact-section></app-contact-section> -->
+<!-- <app-testimonials-section></app-testimonials-section> -->

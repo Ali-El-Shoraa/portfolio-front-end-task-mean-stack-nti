@@ -1,0 +1,28 @@
+<!-- Portfolio Section -->
+<section id="portfolio" class="py-5">
+  <div class="container">
+    <app-header-sections-home-page title="معرض الأعمال"></app-header-sections-home-page>
+
+    <div class="row">
+      @for (portfolio of portfolio()?.data || []; track portfolio._id || $index) {
+      <div class="col-md-4">
+        <div class="portfolio-item">
+          <img [src]="portfolio.image" [alt]="portfolio.title" />
+          <div class="portfolio-overlay">
+            <h4 class="text-white">{{ portfolio.title }}</h4>
+            <p>{{ portfolio.shortDescription }}</p>
+            <a href="#" class="btn btn-primary mt-2">عرض التفاصيل</a>
+          </div>
+        </div>
+      </div>
+      }
+
+      <!-- ✅ Empty State -->
+      @empty {
+      <div class="col-12 text-center">
+        <p>لا يوجد معرض اعمال متاحة حالياً</p>
+      </div>
+      }
+    </div>
+  </div>
+</section>

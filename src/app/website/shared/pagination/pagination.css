@@ -1,0 +1,26 @@
+.pagination .page-link {
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 2px;
+  border: none;
+  color: #6c757d;
+}
+
+.pagination .page-item.active .page-link {
+  background: var(--primary, #007bff);
+  color: white;
+}
+
+.pagination .page-link:hover:not(.disabled) {
+  background: #e9ecef;
+  transform: scale(1.05);
+}
+
+.page-item.disabled .page-link {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

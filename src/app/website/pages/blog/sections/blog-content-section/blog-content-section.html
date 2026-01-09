@@ -1,0 +1,226 @@
+<!-- Loading -->
+@if (loading()) {
+<div class="text-center py-5">
+  <div class="spinner-border text-primary" style="width: 3rem; height: 3rem" role="status">
+    <span class="visually-hidden">جاري التحميل...</span>
+  </div>
+  <p class="mt-3 text-muted">جاري تحميل المقالات...</p>
+</div>
+}
+
+<!-- Blog Content -->
+<section class="py-5" *ngIf="!loading()">
+  <div class="container">
+    <div class="row">
+      <!-- Main Content -->
+      <div class="col-lg-8">
+        <!-- Featured Article -->
+        @if (featuredBlog()) {
+        <div class="card blog-card mb-5 shadow-lg border-0">
+          <img
+            [src]="featuredBlog()!.imageUrl"
+            class="card-img-top blog-img"
+            [alt]="featuredBlog()!.title"
+            loading="lazy"
+          />
+          <div class="card-body p-4">
+            <span
+              class="blog-category bg-primary text-white px-3 py-2 rounded-pill small fw-semibold"
+            >
+              {{ formatCategory(featuredBlog()!.category) }}
+            </span>
+            <h2 class="card-title mt-3 mb-3 fw-bold">{{ featuredBlog()!.title }}</h2>
+            <p class="card-text lead text-muted fs-6">{{ featuredBlog()!.excerpt }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="blog-author small">
+                <i class="fas fa-user me-2 text-muted"></i>{{ featuredBlog()!.author }}
+                <i class="fas fa-calendar ms-3 me-2 text-muted"></i>
+                {{ formatDate(featuredBlog()!.createdAt) }}
+              </div>
+              <a [routerLink]="['/blog', featuredBlog()!.slug]" class="btn btn-primary px-4 py-2">
+                اقرأ المزيد <i class="fas fa-arrow-left ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        }
+
+        <!-- Articles Grid -->
+        <div class="row g-4">
+          @for (article of blogs(); track article._id; let idx = $index) {
+          <div class="col-md-6 col-lg-4">
+            <div class="card blog-card h-100 shadow-sm border-0 hover-lift">
+              <div class="position-relative overflow-hidden">
+                <img
+                  [src]="article.imageUrl"
+                  class="card-img-top blog-img"
+                  [alt]="article.title"
+                  loading="lazy"
+                />
+                @if (article.isFeatured) {
+                <span class="position-absolute top-2 end-2 badge bg-danger rounded-pill px-2 py-1">
+                  مميز
+                </span>
+                }
+              </div>
+              <div class="card-body d-flex flex-column p-4">
+                <span
+                  class="blog-category bg-success text-white px-3 py-1 rounded fw-semibold mb-2 w-fit-content"
+                >
+                  {{ formatCategory(article.category) }}
+                </span>
+                <h5 class="card-title mt-2 mb-3 fw-semibold line-clamp-2">{{ article.title }}</h5>
+                <p class="card-text flex-grow-1 text-muted small line-clamp-3">
+                  {{ article.excerpt }}
+                </p>
+                <div class="mt-auto pt-2">
+                  <small class="text-muted d-flex justify-content-between align-items-center">
+                    <span class="d-flex align-items-center">
+                      <i class="fas fa-user-circle me-1"></i>{{ article.author }}
+                    </span>
+                    <span class="d-flex align-items-center">
+                      <i class="fas fa-calendar me-1"></i>{{ formatDate(article.createdAt) }}
+                    </span>
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+          } @empty {
+          <div class="col-12 text-center py-5">
+            <i class="fas fa-newspaper display-1 text-muted mb-3"></i>
+            <h5 class="text-muted">لا توجد مقالات في الوقت الحالي</h5>
+            <p class="text-muted">جرب البحث بكلمات مختلفة أو تحقق لاحقاً</p>
+          </div>
+          }
+        </div>
+
+        <!-- Pagination -->
+        @if (pagination()) {
+        <nav aria-label="Page navigation" class="mt-5">
+          <ul class="pagination justify-content-center gap-1">
+            <!-- Previous -->
+            <li class="page-item" [class.disabled]="pagination().page === 1">
+              <button
+                class="page-link rounded-3 px-3 py-2"
+                (click)="onPageChange(pagination().page - 1)"
+                [disabled]="pagination().page === 1"
+              >
+                <i class="fas fa-chevron-right me-1"></i>السابق
+              </button>
+            </li>
+
+            <!-- Page Numbers -->
+            @for (page of getVisiblePages(pagination()); track page; ) {
+            <li class="page-item">
+              <button class="page-link rounded-3 px-3 py-2" (click)="onPageChange(page)">
+                {{ page }}
+              </button>
+            </li>
+            }
+
+            <!-- Next -->
+            <li class="page-item" [class.disabled]="!pagination().hasNext">
+              <button
+                class="page-link rounded-3 px-3 py-2"
+                (click)="onPageChange(pagination().page + 1)"
+                [disabled]="!pagination().hasNext"
+              >
+                التالي<i class="fas fa-chevron-left ms-1"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+        }
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4">
+        <!-- Search Widget -->
+        <div class="sidebar-widget mb-4 p-4 bg-white rounded-4 shadow-lg border">
+          <h4 class="widget-title mb-4">
+            <i class="fas fa-search text-primary me-2"></i>بحث في المدونة
+          </h4>
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control border-primary rounded-3 ps-4"
+              placeholder="اكتب كلمة البحث..."
+              (input)="onSearch($event)"
+            />
+            <button class="btn btn-primary rounded-3 px-4" type="button">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Categories Widget -->
+        <div class="sidebar-widget mb-4 p-4 bg-white rounded-4 shadow-lg border">
+          <h4 class="widget-title mb-4">
+            <i class="fas fa-folder-open text-success me-2"></i>التصنيفات
+          </h4>
+          <ul class="category-list list-unstyled">
+            @for (cat of categories(); track cat._id; let idx = $index) {
+            <li class="mb-3">
+              <a
+                href="#"
+                class="text-decoration-none d-flex justify-content-between align-items-center p-3 rounded-3 hover-bg-light"
+                [class.text-primary]="selectedCategory() === cat._id"
+                (click)="onCategoryChange(cat._id); $event.preventDefault()"
+              >
+                <span>{{ formatCategory(cat._id) }}</span>
+                <span class="badge bg-primary rounded-pill px-2 py-1">{{ cat.count }}</span>
+              </a>
+            </li>
+            } @empty {
+            <li class="text-center text-muted py-3">لا توجد تصنيفات</li>
+            }
+          </ul>
+        </div>
+
+        <!-- Recent Posts Widget -->
+        <div class="sidebar-widget mb-4 p-4 bg-white rounded-4 shadow-lg border">
+          <h4 class="widget-title mb-4">
+            <i class="fas fa-clock text-warning me-2"></i>أحدث المقالات
+          </h4>
+          @for (recent of recentBlogs(); track recent._id) {
+          <div class="recent-post mb-3 p-3 border-bottom hover-pointer">
+            <h6 class="mb-2 line-clamp-2">
+              <a
+                [routerLink]="['/blog', recent.slug]"
+                class="text-decoration-none text-dark fw-semibold"
+              >
+                {{ recent.title }}
+              </a>
+            </h6>
+            <small class="text-muted">
+              <i class="fas fa-calendar me-1"></i>{{ formatDate(recent.createdAt) }}
+            </small>
+          </div>
+          } @empty {
+          <div class="text-center text-muted py-3">
+            <i class="fas fa-newspaper mb-2"></i>
+            <p>لا توجد مقالات حديثة</p>
+          </div>
+          }
+        </div>
+
+        <!-- Tags Widget -->
+        <div class="sidebar-widget p-4 bg-white rounded-4 shadow-lg border">
+          <h4 class="widget-title mb-4">
+            <i class="fas fa-tags text-info me-2"></i>الكلمات المفتاحية
+          </h4>
+          <div class="tags d-flex flex-wrap gap-2">
+            @for (tag of allTags(); track tag) {
+            <span
+              class="badge bg-light text-dark border rounded-pill px-3 py-2 hover-pointer cursor-pointer"
+            >
+              {{ tag }}
+            </span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

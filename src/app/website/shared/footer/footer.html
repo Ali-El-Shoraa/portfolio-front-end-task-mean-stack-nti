@@ -1,0 +1,64 @@
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h3>شركة إبداع</h3>
+
+        <p>شركة رائدة في تقديم حلول التصميم والتطوير الرقمي. نحول أفكارك إلى واقع رقمي متميز.</p>
+
+        <div class="social-icons">
+          @for(socialIcons of this.SocialMediaData.socialMedia(); track socialIcons._id){
+          <a [href]="socialIcons.link" target="_blank">
+            @if(socialIcons.logoType === 'icon'){
+            <i [class]="socialIcons.icon"></i>
+            } @if(socialIcons.logoType === 'url' ||socialIcons.logoType === 'upload'){
+            <img [src]="socialIcons.icon" [alt]="socialIcons.name" />
+            }
+          </a>
+          }
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h3>روابط سريعة</h3>
+
+        <ul class="list-unstyled">
+          <li>
+            <a href="#home" class="text-light text-decoration-none">الرئيسية</a>
+          </li>
+
+          <li>
+            <a href="#about" class="text-light text-decoration-none">عن الشركة</a>
+          </li>
+
+          <li>
+            <a href="#services" class="text-light text-decoration-none">الخدمات</a>
+          </li>
+
+          <li>
+            <a href="#portfolio" class="text-light text-decoration-none">معرض الأعمال</a>
+          </li>
+
+          <li>
+            <a href="#contact" class="text-light text-decoration-none">اتصل بنا</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h3>النشرة البريدية</h3>
+
+        <p>اشترك في نشرتنا البريدية لتصلك آخر أخبارنا وعروضنا.</p>
+
+        <div class="newsletter-wrapper">
+          <input type="email" class="custom-input" placeholder="بريدك الإلكتروني" />
+          <button class="custom-btn">اشترك</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <p>&copy; 2023 شركة إبداع. جميع الحقوق محفوظة.</p>
+    </div>
+  </div>
+</footer>

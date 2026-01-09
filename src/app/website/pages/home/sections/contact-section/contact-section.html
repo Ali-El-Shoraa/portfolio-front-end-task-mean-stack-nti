@@ -1,0 +1,61 @@
+<!-- Contact Section -->
+<section id="contact" class="py-5">
+  <div class="container">
+    <app-header-sections-home-page title="اتصل بنا"></app-header-sections-home-page>
+    <div class="row">
+      <div class="col-lg-8">
+        <form id="contactForm">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="name" class="form-label">الاسم الكامل</label>
+              <input type="text" class="form-control" id="name" required />
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="email" class="form-label">البريد الإلكتروني</label>
+              <input type="email" class="form-control" id="email" required />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="subject" class="form-label">الموضوع</label>
+            <input type="text" class="form-control" id="subject" required />
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">الرسالة</label>
+            <textarea class="form-control" id="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+        </form>
+      </div>
+
+      <div class="col-lg-4 mt-4 mt-lg-0">
+        <div class="contact-info">
+          @if(data.settings()?.address){
+          <div class="text-center mb-4">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h3>العنوان</h3>
+            <p>{{ data.settings()?.address }}</p>
+          </div>
+          } @if(data.settings()?.phone){
+          <div class="text-center mb-4">
+            <div class="contact-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <h3>الهاتف</h3>
+            <p>{{ data.settings()?.phone }}</p>
+          </div>
+          } @if(data.settings()?.email){
+          <div class="text-center">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <h3>البريد الإلكتروني</h3>
+            <p>{{ data.settings()?.email }}</p>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

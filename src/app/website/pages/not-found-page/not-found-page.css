@@ -1,0 +1,56 @@
+:host {
+  --primary-glow: rgba(59, 130, 246, 0.15);
+}
+
+.not-found {
+  background-color: #f8fafc; /* خلفية فاتحة ومريحة */
+  font-family: 'Cairo', sans-serif;
+}
+
+.display-1 {
+  font-size: 8rem;
+  letter-spacing: -2px;
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+}
+
+.error-line {
+  width: 100px;
+  height: 4px;
+  background: var(--bs-primary);
+  margin: -10px auto 30px;
+  border-radius: 2px;
+  opacity: 0.3;
+}
+
+/* حركة طفو خفيفة للرقم */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* قلب الأيقونة تلقائياً في حالة الـ RTL */
+[dir='rtl'] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+.btn-lg {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-lg:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px var(--primary-glow) !important;
+}
+
+/* تحسينات للشاشات الصغيرة */
+@media (max-width: 576px) {
+  .display-1 {
+    font-size: 5rem;
+  }
+}
