@@ -24,58 +24,5 @@ interface PortfolioItem {
   styleUrl: './portfolio-page.css',
 })
 export class PortfolioPage {
-  private portfolioService = inject(PortfolioService);
-
-  // Signals عادية
-  searchQuery = signal('');
-  categoryFilter = signal('');
-  statusFilter = signal('');
-  currentPage = signal(1);
-
-  portfolioData = signal<PortfolioItem[]>([]);
-  pagination = signal<any>(null);
-
-  constructor() {
-    effect(() => {
-      this.loadPortfolio();
-    });
-  }
-
-  loadPortfolio() {
-    this.portfolioService
-      .getPortfolio({
-        page: this.currentPage(),
-        limit: 9,
-        search: this.searchQuery(),
-        category: this.categoryFilter(),
-        status: this.statusFilter(),
-      })
-      .subscribe((response) => {
-        this.portfolioData.set(response.data);
-        this.pagination.set(response.pagination);
-      });
-  }
-
-  onPageChange(page: number) {
-    this.currentPage.set(page);
-  }
-
-  // ✅ Event Handlers
-  onSearchChange(event: Event) {
-    const target = event.target as HTMLInputElement;
-    this.searchQuery.set(target.value);
-    this.currentPage.set(1);
-  }
-
-  onCategoryChange(event: Event) {
-    const target = event.target as HTMLSelectElement;
-    this.categoryFilter.set(target.value);
-    this.currentPage.set(1);
-  }
-
-  onStatusChange(event: Event) {
-    const target = event.target as HTMLSelectElement;
-    this.statusFilter.set(target.value);
-    this.currentPage.set(1);
-  }
+  portfolioService = inject(PortfolioService);
 }

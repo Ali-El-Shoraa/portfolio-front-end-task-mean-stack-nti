@@ -7,6 +7,7 @@ import { PortfolioSection } from './sections/portfolio-section/portfolio-section
 import { ClientsSection } from './sections/clients-section/clients-section';
 import { HomePageService } from '../../../core/services/home-page.service';
 import { CommonModule } from '@angular/common';
+import { LoadingComponent } from '../../shared/loading-component/loading-component';
 
 @Component({
   selector: 'app-home',
@@ -18,6 +19,7 @@ import { CommonModule } from '@angular/common';
     ClientsSection,
     ContactSection,
     CommonModule,
+    LoadingComponent,
   ],
   templateUrl: './home.html',
   // providers: [HomePageService],

@@ -2,9 +2,11 @@
 <main>
   <!-- 1. LOADING SCREEN (الأولوية الأولى) -->
   @if (homeService.isLoading()) {
-  <div class="loading-screen">
-    <div class="spinner"></div>
-    <p>جاري تحميل الصفحة...</p>
+  <app-loading-component></app-loading-component>
+  } @if (homeService.hasError()) {
+  <div class="alert alert-danger">
+    {{ homeService.errorMessage() }}
+    <button class="btn btn-sm btn-outline-danger ms-3">إعادة المحاولة</button>
   </div>
   }
 

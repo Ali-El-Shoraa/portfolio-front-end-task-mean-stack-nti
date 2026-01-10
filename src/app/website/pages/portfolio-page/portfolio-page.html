@@ -1,14 +1,15 @@
+<!-- portfolio-page.html -->
 <section id="portfolio" class="py-5 bg-light">
   <div class="container">
     <app-header-sections-home-page title="معرض الأعمال"></app-header-sections-home-page>
 
-    <!-- Filters - بدون ngModel -->
+    <!-- Filters -->
     <div class="row mb-4">
       <!-- Search -->
       <div class="col-md-4">
         <input
-          [value]="searchQuery()"
-          (input)="onSearchChange($event)"
+          [value]="portfolioService.searchQuery()"
+          (input)="portfolioService.setSearch($event.target.value)"
           class="form-control"
           placeholder="ابحث في المشاريع..."
         />
@@ -16,7 +17,7 @@
 
       <!-- Category -->
       <div class="col-md-4">
-        <select [value]="categoryFilter()" (change)="onCategoryChange($event)" class="form-control">
+        <select [value]="portfolioService.categoryFilter()" class="form-control">
           <option value="">الكل</option>
           <option value="web">مواقع ويب</option>
           <option value="mobile">تطبيقات</option>
@@ -26,74 +27,64 @@
 
       <!-- Status -->
       <div class="col-md-4">
-        <select [value]="statusFilter()" (change)="onStatusChange($event)" class="form-control">
-          <option value="">الحالة</option>
-          <option value="planned">مخطط</option>
-          <option value="in-progress">جاري</option>
-          <option value="completed">مكتمل</option>
-        </select>
+        <div class="d-flex gap-2">
+          <select [value]="portfolioService.statusFilter()" class="form-control flex-grow-1">
+            <option value="">الحالة</option>
+            <option value="planned">مخطط</option>
+            <option value="in-progress">جاري</option>
+            <option value="completed">مكتمل</option>
+          </select>
+          @if (portfolioService.hasFilters()) {
+          <button class="btn btn-outline-secondary" (click)="portfolioService.clearFilters()">
+            مسح
+          </button>
+          }
+        </div>
       </div>
     </div>
 
-    <!-- باقي الـ template كما هو -->
+    <!-- Loading -->
+    @if (portfolioService.isLoading()) {
+    <div class="text-center py-10">
+      <div class="spinner-border text-primary" style="width: 3rem; height: 3rem"></div>
+      <p class="mt-3">جاري تحميل المشاريع...</p>
+    </div>
+    }
+
+    <!-- Content -->
+    @else {
     <div class="row gy-3">
-      @for (item of portfolioData(); track item._id) {
+      @for (item of portfolioService.portfolioData(); track item._id) {
       <div class="col-md-4">
         <div class="portfolio-item">
           <img [src]="item.image" [alt]="item.title" />
           <div class="portfolio-overlay">
-            <h4 class="text-white">{{ item.title }}</h4>
+            <h4>{{ item.title }}</h4>
             <p>{{ item.shortDescription }}</p>
-            <a [routerLink]="['/portfolio', item.slug]" class="btn btn-primary mt-2"
-              >عرض التفاصيل</a
-            >
-          </div>
-        </div>
-      </div>
-
-      <!-- <div class="col-lg-4 col-md-6 mb-4">
-        <div class="portfolio-item h-100">
-          <img
-            [src]="item.image || '/assets/placeholder.jpg'"
-            [alt]="item.title"
-            class="w-100 h-100 object-fit-cover"
-          />
-          <div class="portfolio-overlay">
-            <h5 class="text-white mb-2">{{ item.title }}</h5>
-            <p class="text-light mb-3">{{ item.shortDescription }}</p>
-            <div class="d-flex gap-2 mb-3">
-              <span class="badge bg-primary">{{ item.status }}</span>
-              @if (item.duration) {
-              <span class="badge bg-secondary">{{ item.duration }}</span>
-              }
-            </div>
-            <a [routerLink]="['/portfolio', item.slug]" class="btn btn-outline-light">
+            <a [routerLink]="['/portfolio', item.slug]" class="btn btn-primary mt-2">
               عرض التفاصيل
             </a>
           </div>
         </div>
-      </div> -->
-      }
-
-      <!-- Empty State -->
-      @empty {
+      </div>
+      } @empty {
       <div class="col-12 text-center py-5">
-        <div class="text-muted">
-          <i class="fas fa-folder-open fa-3x mb-3"></i>
-          <h4>لا توجد مشاريع حالياً</h4>
-          <p>سيتم إضافة معرض الأعمال قريباً</p>
-        </div>
+        <i class="fas fa-folder-open fa-3x mb-3 text-muted"></i>
+        <h4>لا توجد مشاريع</h4>
+        <p class="text-muted">جرب تعديل الفلاتر</p>
       </div>
       }
     </div>
 
-    @if (pagination()?.pages > 1 ) {
-    <div class="row mt-5">
-      <app-pagination
-        [pagination]="pagination()"
-        (pageChange)="onPageChange($event)"
-      ></app-pagination>
-    </div>
+    <!-- Pagination -->
+    <!-- @if (portfolioService.pagination()?.pages > 1) {
+        <div class="row mt-5">
+          <app-pagination
+            [pagination]="portfolioService.pagination()"
+            (pageChange)="portfolioService.setPage($event)"
+          ></app-pagination>
+        </div>
+      } -->
     }
   </div>
 </section>
